@@ -882,6 +882,7 @@ function render(){
   else if(initData){ chip.style.display='none'; }
   else { chip.className=''; chip.textContent='⎆ '+t('login'); }
 }
+document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('[data-langsw] [data-l]'); if(b) setTimeout(function(){ try{ render(); }catch(x){} },30); });
 var CID=9139684919;
 function loginLib(){ if(window.Telegram&&Telegram.Login||document.getElementById('jy-tglib')) return; var sc=document.createElement('script'); sc.id='jy-tglib'; sc.async=true; sc.src='https://telegram.org/js/telegram-login.js'; document.head.appendChild(sc); }
 function msg(txt){ var g=document.getElementById('jy-gmsg'); if(g){ g.textContent=txt.replace(/<[^>]*>/g,''); return; } if(pop){ pop.textContent=txt.replace(/<[^>]*>/g,''); pop.style.display='block'; } }
@@ -963,7 +964,8 @@ function admBtn(){
 var COURSES={
  imsds:{files:['imsds.html'],emoji:'🧾',ru:'Верховный аудитор Вселенной',en:'Supreme Auditor of the Universe',sub:{ru:'Ты сертифицирован самим собой.',en:'You are certified by yourself.'}},
  mmds:{files:['mmds-easy.html','mmds-trainer.html'],emoji:'👑',ru:'Король математики',en:'King of Mathematics',sub:{ru:'Матрицы падают ниц.',en:'Matrices bow before you.'}},
- aacm:{files:['aacm-easy.html','aacm-trainer.html'],emoji:'🕸️',ru:'Повелитель графов и хабов',en:'Lord of Graphs and Hubs',sub:{ru:'Даже Дейкстра спрашивает у тебя дорогу.',en:'Even Dijkstra asks you for directions.'}}};
+ aacm:{files:['aacm-easy.html','aacm-trainer.html'],emoji:'🕸️',ru:'Повелитель графов и хабов',en:'Lord of Graphs and Hubs',sub:{ru:'Даже Дейкстра спрашивает у тебя дорогу.',en:'Even Dijkstra asks you for directions.'}},
+ dm:{files:['dm.html'],emoji:'🚕',ru:'Босс таксопарка без машин',en:'Boss of a Taxi Fleet With No Cars',sub:{ru:'Юнит-экономика тобой гордится.',en:'Unit economics is proud of you.'}}};
 function hasTitle(c){ try{ return LS.getItem('study-title-'+c)==='1'; }catch(e){ return false; } }
 function setTitle(c){ try{ LS.setItem('study-title-'+c,'1'); }catch(e){} }
 function congrats(c){
