@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru"><head><style id="jy-lockcss">html.jy-lock body>*:not(#jy-gate){display:none!important}html.jy-lock{background:#FBFBFA}</style><script id="jy-lock">(function(){var l=1;try{var t=localStorage.getItem('jy-token');if(t){var p=JSON.parse(atob(t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));if(p&&p.exp>Date.now()/1000)l=0}}catch(e){}if(l)document.documentElement.classList.add('jy-lock')})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MMMDS · единый курс · JulYera study hub</title>
 <script>
 /* тема: auto | light | dark, хранится в study-theme (синхронизируется с Telegram) */
@@ -839,4 +839,127 @@ const h=(location.hash||'').slice(1);
 if(TOPICS.some(t=>t.id===h))cur=h;else if(S.last&&TOPICS.some(t=>t.id===S.last))cur=S.last;
 window.addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(TOPICS.some(t=>t.id===x)&&x!==cur)go(x)});
 renderSide();render();
+</script><script id="jy-srv">(function(){
+var URL_='https://sffknvpnbrgwmtlcouge.supabase.co/functions/v1/study-sync';
+var PFX=/^(imsds-|mmmds-|aacm-|study-)/;
+var LS=window.localStorage, origSet=Storage.prototype.setItem;
+var tg=window.Telegram&&Telegram.WebApp, initData=tg&&tg.initData||'';
+var token=''; try{token=LS.getItem('jy-token')||''}catch(e){}
+var user=null, timer=null, ready=false, admin=false, failS=0;
+var BOT_URL='https://t.me/dsstudyhub_bot', HTML=document.documentElement;
+function lang(){try{return LS.getItem('study-lang')==='en'?'en':'ru'}catch(e){return 'ru'}}
+var T={ru:{login:'Войти через Telegram',out:'Выйти из аккаунта?',cap:'Нажми кнопку Telegram ниже — прогресс будет общим с ботом',off:'Сервер недоступен',gt:'Доступ только через Telegram',gp:'Материалы открываются после входа через Telegram. Это нужно, чтобы прогресс был привязан к твоему аккаунту.',gb:'Войти через Telegram',gbot:'Открыть бота',goff:'Сервер недоступен. Проверь интернет и нажми кнопку ещё раз.',adm:'Кто заходил',admt:'Авторизованные пользователи',adms:'всего',admv:'заходов',admf:'впервые',adml:'последний раз',admx:'Закрыть',adme:'Не удалось загрузить список'},en:{login:'Sign in with Telegram',out:'Sign out?',cap:'Use the Telegram button below — progress will be shared with the bot',off:'Server unavailable',gt:'Telegram access only',gp:'The materials open after you sign in with Telegram. This ties your progress to your account.',gb:'Sign in with Telegram',gbot:'Open the bot',goff:'Server unavailable. Check your connection and press the button again.',adm:'Who visited',admt:'Authorized users',adms:'total',admv:'visits',admf:'first seen',adml:'last seen',admx:'Close',adme:'Could not load the list'}};
+function t(k){return T[lang()][k]}
+function auth(extra){ if(initData) return {initData:initData}; if(token) return {token:token}; return extra||null; }
+function call(body){ return fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})}); }
+function ts(k){ try{return +LS.getItem('__sts_'+k)||0}catch(e){return 0} }
+function keys(){ var o=[]; for(var i=0;i<LS.length;i++){var k=LS.key(i); if(PFX.test(k)) o.push(k);} return o; }
+var known={}; // server ts per key
+function collect(){ var it={},n=0; keys().forEach(function(k){ var l=ts(k)||1; if(l>(known[k]||0)){ it[k]={v:LS.getItem(k),ts:l}; n++; } }); return n?it:null; }
+function push(){ var a=auth(); if(!a||!ready) return Promise.resolve(); var it=collect(); if(!it) return Promise.resolve();
+  return call({auth:a,action:'put',items:it}).then(function(j){ if(j.ok) for(var k in it) known[k]=it[k].ts; }).catch(function(){}); }
+function sched(){ clearTimeout(timer); timer=setTimeout(push,1500); }
+Storage.prototype.setItem=function(k,v){ origSet.apply(this,arguments); if(this===LS&&PFX.test(k)){ origSet.call(LS,'__sts_'+k,String(Date.now())); sched(); } };
+function pull(a){
+  return call({auth:a,action:'get'}).then(function(j){
+    if(!j.ok){ failS=j._s||0; if(j._s===401&&token&&!initData){ try{LS.removeItem('jy-token')}catch(e){} token=''; } throw 0; }
+    if(j.token){ token=j.token; origSet.call(LS,'jy-token',token); }
+    user=j.user; ready=true; admin=!!j.admin; failS=0; unlock(); var changed=false;
+    for(var k in (j.items||{})){ var s=j.items[k]; known[k]=s.ts; if(s.ts>ts(k)){ if(LS.getItem(k)!==s.v){ origSet.call(LS,k,s.v); changed=true; } origSet.call(LS,'__sts_'+k,String(s.ts)); } }
+    render();
+    if(changed&&!sessionStorage.getItem('jy-srv-r')){ sessionStorage.setItem('jy-srv-r','1'); location.reload(); return; }
+    push();
+  }).catch(function(){ if(failS===401||HTML.classList.contains('jy-lock')) gate(failS===401?'':'goff'); render(); });
+}
+var chip,pop;
+function css(){ var s=document.createElement('style'); s.textContent='#jy-chip{position:fixed;right:14px;bottom:14px;z-index:99999;font:600 12px Onest,system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid rgba(128,128,128,.35);background:#1b1d1b;color:#e9ece6;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.25)}#jy-chip.ok{border-color:#7fb069}#jy-pop{position:fixed;right:14px;bottom:56px;z-index:99999;width:260px;padding:14px;border-radius:14px;border:1px solid rgba(128,128,128,.35);background:#1b1d1b;color:#e9ece6;font:500 12px Onest,system-ui,sans-serif;display:none}#jy-pop p{margin:0 0 10px}'; document.head.appendChild(s); }
+function render(){
+  admBtn();
+  if(!chip) return;
+  if(user){ chip.className='ok'; chip.textContent='✓ '+user.name; }
+  else if(initData){ chip.style.display='none'; }
+  else { chip.className=''; chip.textContent='⎆ '+t('login'); }
+}
+var CID=9139684919;
+function loginLib(){ if(window.Telegram&&Telegram.Login||document.getElementById('jy-tglib')) return; var sc=document.createElement('script'); sc.id='jy-tglib'; sc.async=true; sc.src='https://telegram.org/js/telegram-login.js'; document.head.appendChild(sc); }
+function msg(txt){ var g=document.getElementById('jy-gmsg'); if(g){ g.textContent=txt.replace(/<[^>]*>/g,''); return; } if(pop){ pop.textContent=txt.replace(/<[^>]*>/g,''); pop.style.display='block'; } }
+function doLogin(){
+  if(!(window.Telegram&&Telegram.Login)){ loginLib(); msg(lang()==='en'?'Login is loading, try again in a second':'Вход загружается, нажми ещё раз через секунду'); return; }
+  if(pop) pop.style.display='none'; var g0=document.getElementById('jy-gmsg'); if(g0) g0.textContent='';
+  Telegram.Login.auth({client_id:CID,scope:['profile'],lang:lang()},function(r){
+    if(!r||r.error||!r.id_token){ if(r&&r.error==='popup_closed') return; msg((lang()==='en'?'Login failed: ':'Не удалось войти: ')+((r&&r.error)||'?')); return; }
+    sessionStorage.removeItem('jy-srv-r'); pull({idToken:r.id_token});
+  });
+}
+function ui(){
+  if(initData) return; css(); loginLib();
+  chip=document.createElement('button'); chip.id='jy-chip'; pop=document.createElement('div'); pop.id='jy-pop';
+  document.body.appendChild(pop); document.body.appendChild(chip); render();
+  chip.onclick=function(){ if(user){ if(confirm(t('out'))){ try{LS.removeItem('jy-token')}catch(e){} token=''; user=null; ready=false; admin=false; render(); gate(''); } return; } doLogin(); };
+}
+
+function unlock(){ HTML.classList.remove('jy-lock'); var g=document.getElementById('jy-gate'); if(g&&g.parentNode) g.parentNode.removeChild(g); }
+function gate(why){
+  HTML.classList.add('jy-lock'); loginLib();
+  var g=document.getElementById('jy-gate');
+  if(!g){
+    if(!document.body){ document.addEventListener('DOMContentLoaded',function(){ gate(why); }); return; }
+    var s=document.createElement('style'); s.textContent='#jy-gate{position:fixed;inset:0;z-index:2147483000;background:#FBFBFA;color:#17181C;display:grid;place-items:center;padding:24px;text-align:center;font:16px/1.5 Onest,system-ui,sans-serif}#jy-gate b{display:block;font:600 22px Unbounded,Onest,sans-serif;margin-bottom:10px}#jy-gate p{max-width:36ch;margin:0 auto 18px;color:#5D5F69}#jy-gate button{display:block;margin:0 auto 12px;background:#557546;color:#fff;border:0;padding:13px 24px;border-radius:999px;font:600 16px Onest,system-ui,sans-serif;cursor:pointer}#jy-gate a{color:#557546;font-weight:600;text-decoration:none}#jy-gmsg{min-height:1.5em;font-size:14px;color:#a33}';
+    document.head.appendChild(s);
+    g=document.createElement('div'); g.id='jy-gate';
+    var w=document.createElement('div'), b=document.createElement('b'), p=document.createElement('p'), bt=document.createElement('button'), a=document.createElement('a'), m=document.createElement('p');
+    b.id='jy-gt'; p.id='jy-gp'; bt.id='jy-gb'; bt.type='button'; a.id='jy-ga'; a.href=BOT_URL; m.id='jy-gmsg';
+    bt.onclick=doLogin; w.appendChild(b); w.appendChild(p); w.appendChild(bt); w.appendChild(m); w.appendChild(a); g.appendChild(w); document.body.appendChild(g);
+  }
+  document.getElementById('jy-gt').textContent=t('gt'); document.getElementById('jy-gp').textContent=t('gp');
+  document.getElementById('jy-gb').textContent='⎆ '+t('gb'); document.getElementById('jy-ga').textContent=t('gbot');
+  document.getElementById('jy-gmsg').textContent=why?t(why):'';
+}
+var adminBtn;
+function fmt(ts){ try{ return new Date(ts).toLocaleString(lang()==='en'?'en-GB':'ru-RU',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}); }catch(e){ return String(ts); } }
+function adminPanel(){
+  var o=document.createElement('div'); o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:14px';
+  var c=document.createElement('div'); c.style.cssText='background:#fff;color:#17181C;border-radius:16px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:18px;font:14px/1.45 Onest,system-ui,sans-serif';
+  var h=document.createElement('b'); h.textContent=t('admt'); h.style.cssText='display:block;font-size:17px;margin-bottom:10px'; c.appendChild(h);
+  var body=document.createElement('div'); body.textContent='…'; c.appendChild(body);
+  var x=document.createElement('button'); x.type='button'; x.textContent=t('admx'); x.style.cssText='margin-top:14px;padding:9px 18px;border:0;border-radius:999px;background:#557546;color:#fff;font:600 14px Onest,system-ui,sans-serif;cursor:pointer'; x.onclick=function(){ document.body.removeChild(o); }; c.appendChild(x);
+  o.onclick=function(e){ if(e.target===o) document.body.removeChild(o); }; o.appendChild(c); document.body.appendChild(o);
+  var a=auth(); if(!a){ body.textContent=t('adme'); return; }
+  call({auth:a,action:'admin_list'}).then(function(j){
+    if(!j.ok){ body.textContent=t('adme'); return; }
+    body.textContent=''; var sm=document.createElement('div'); sm.textContent=t('adms')+': '+j.users.length; sm.style.cssText='color:#5D5F69;margin-bottom:8px'; body.appendChild(sm);
+    j.users.forEach(function(u){
+      var r=document.createElement('div'); r.style.cssText='padding:9px 0;border-top:1px solid #e5e5e0';
+      var n=document.createElement('div'); n.style.fontWeight='600'; n.textContent=(u.name||'—')+'  ·  id '+u.tg_id; r.appendChild(n);
+      var d=document.createElement('div'); d.style.cssText='color:#5D5F69;font-size:12.5px'; d.textContent=t('admf')+' '+fmt(u.first_seen)+' · '+t('adml')+' '+fmt(u.last_seen)+' · '+u.visits+' '+t('admv'); r.appendChild(d); body.appendChild(r);
+    });
+  }).catch(function(){ body.textContent=t('adme'); });
+}
+function admBtn(){
+  if(!admin){ if(adminBtn&&adminBtn.parentNode) adminBtn.parentNode.removeChild(adminBtn); adminBtn=null; return; }
+  if(adminBtn||!document.body) return;
+  adminBtn=document.createElement('button'); adminBtn.type='button'; adminBtn.id='jy-adm'; adminBtn.textContent='👥 '+t('adm');
+  adminBtn.style.cssText='position:fixed;left:14px;bottom:14px;z-index:99999;font:600 12px Onest,system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid rgba(128,128,128,.35);background:#1b1d1b;color:#e9ece6;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.25)';
+  adminBtn.onclick=adminPanel; document.body.appendChild(adminBtn);
+}
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') push(); });
+function openWeb(){
+  var base=location.href.split('#')[0].replace(/[^\/]*$/,'')+'index.html';
+  var go=function(h){ var u=base+(h?'#jh='+encodeURIComponent(h):''); if(tg&&tg.openLink) tg.openLink(u); else window.open(u,'_blank'); };
+  call({auth:{initData:initData},action:'handoff'}).then(function(j){ go(j.ok?j.handoff:''); }).catch(function(){ go(''); });
+}
+function webBtn(){
+  if(!initData) return;
+  var b=document.createElement('button'); b.type='button'; b.className='themebtn'; b.textContent='↗'; b.title=lang()==='en'?'Open in browser':'Открыть в браузере'; b.setAttribute('aria-label',b.title); b.onclick=openWeb;
+  var an=document.querySelector('[data-langsw]');
+  if(an&&an.parentNode) an.parentNode.insertBefore(b,an); else { b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:99999'; document.body.appendChild(b); }
+}
+function init(){
+  var m=/[#&]jh=([^&]+)/.exec(location.hash||'');
+  if(m&&!initData){ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){} sessionStorage.removeItem('jy-srv-r'); ui(); pull({handoff:decodeURIComponent(m[1])}); return; }
+  ui(); var a=auth(); if(a) pull(a); else gate('');
+  if(initData) setTimeout(webBtn,400);
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
 </script></body></html>
