@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><style id="jy-lockcss">html.jy-lock body>*:not(#jy-gate){display:none!important}html.jy-lock{background:#FBFBFA}</style><script id="jy-lock">(function(){var l=1;try{var t=localStorage.getItem('jy-token');if(t&&localStorage.getItem('jy-ok')==='1'){var p=JSON.parse(atob(t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));if(p&&p.exp>Date.now()/1000)l=0}}catch(e){}if(l)document.documentElement.classList.add('jy-lock')})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru"><head><style id="jy-lockcss">html.jy-lock body>*:not(#jy-gate){display:none!important}html.jy-lock{background:#FBFBFA}</style><script id="jy-lock">(function(){if(window.top===window){var m=/^(mmds|aacm)-(easy|trainer)\.html$/.exec(location.pathname.split('/').pop());if(m){document.documentElement.style.display='none';location.replace(m[1]+'.html#'+m[2]+(location.hash?'/'+location.hash.slice(1):''))}}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AACM · Easy course · JulYera study hub</title>
 <script>
 /* тема: auto | light | dark, хранится в study-theme (синхронизируется с Telegram) */
@@ -519,10 +519,11 @@ var tg=window.Telegram&&Telegram.WebApp, initData=tg&&tg.initData||'';
 var token=''; try{token=LS.getItem('jy-token')||''}catch(e){}
 var user=null, timer=null, ready=false, admin=false, failS=0;
 var BOT_URL='https://t.me/dsstudyhub_bot', HTML=document.documentElement;
+var FRAMED=false; try{ FRAMED=window.parent!==window; }catch(e){ FRAMED=true; }
 function lang(){try{return LS.getItem('study-lang')==='en'?'en':'ru'}catch(e){return 'ru'}}
 var T={ru:{login:'Войти через Telegram',out:'Выйти из аккаунта?',cap:'Нажми кнопку Telegram ниже — прогресс будет общим с ботом',off:'Сервер недоступен',gt:'Доступ только через Telegram',gp:'Материалы открываются после входа через Telegram. Это нужно, чтобы прогресс был привязан к твоему аккаунту.',gb:'Войти через Telegram',gbot:'Открыть бота',goff:'Сервер недоступен. Проверь интернет и нажми кнопку ещё раз.',adm:'Кто заходил',admt:'Авторизованные пользователи',adms:'всего',admv:'заходов',admf:'впервые',adml:'последний раз',admx:'Закрыть',adme:'Не удалось загрузить список',pt:'Заявка отправлена',pp:'Доступ открывается после подтверждения владельцем. Когда он одобрит, нажми «Проверить».',pc:'Проверить',pn:'Пока не одобрено',ok:'Одобрить',no:'Закрыть доступ',del:'Удалить',dc:'Удалить пользователя и его прогресс?',pend:'ждут одобрения'},en:{login:'Sign in with Telegram',out:'Sign out?',cap:'Use the Telegram button below — progress will be shared with the bot',off:'Server unavailable',gt:'Telegram access only',gp:'The materials open after you sign in with Telegram. This ties your progress to your account.',gb:'Sign in with Telegram',gbot:'Open the bot',goff:'Server unavailable. Check your connection and press the button again.',adm:'Who visited',admt:'Authorized users',adms:'total',admv:'visits',admf:'first seen',adml:'last seen',admx:'Close',adme:'Could not load the list',pt:'Request sent',pp:'Access opens once the owner approves. When he does, press Check.',pc:'Check',pn:'Not approved yet',ok:'Approve',no:'Revoke',del:'Delete',dc:'Delete the user and their progress?',pend:'waiting for approval'}};
 function t(k){return T[lang()][k]}
-function auth(extra){ if(initData) return {initData:initData}; if(token) return {token:token}; return extra||null; }
+function auth(extra){ if(FRAMED){ try{ var f=window.parent.__jyAuth; if(f) return f(); }catch(e){} return null; } if(initData) return {initData:initData}; if(token) return {token:token}; return extra||null; }
 function call(body){ return fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})}); }
 function ts(k){ try{return +LS.getItem('__sts_'+k)||0}catch(e){return 0} }
 function keys(){ var o=[]; for(var i=0;i<LS.length;i++){var k=LS.key(i); if(PFX.test(k)) o.push(k);} return o; }
@@ -564,14 +565,15 @@ function doLogin(){
   });
 }
 function ui(){
-  if(initData) return; css(); loginLib();
+  if(initData||FRAMED) return; css(); loginLib();
   chip=document.createElement('button'); chip.id='jy-chip'; pop=document.createElement('div'); pop.id='jy-pop';
   document.body.appendChild(pop); document.body.appendChild(chip); render();
   chip.onclick=function(){ if(user){ if(confirm(t('out'))){ try{LS.removeItem('jy-token');LS.removeItem('jy-ok')}catch(e){} token=''; user=null; ready=false; admin=false; render(); gate(''); } return; } doLogin(); };
 }
 
-function unlock(){ HTML.classList.remove('jy-lock'); var g=document.getElementById('jy-gate'); if(g&&g.parentNode) g.parentNode.removeChild(g); }
+function unlock(){ HTML.classList.remove('jy-lock'); try{ window.dispatchEvent(new Event('jy-unlock')); }catch(e){} var g=document.getElementById('jy-gate'); if(g&&g.parentNode) g.parentNode.removeChild(g); }
 function gate(why){
+  if(FRAMED) return;
   HTML.classList.add('jy-lock'); loginLib();
   var g=document.getElementById('jy-gate');
   if(!g){
@@ -621,6 +623,7 @@ function adminPanel(){
   reload();
 }
 function admBtn(){
+  if(FRAMED) return;
   if(!admin){ if(adminBtn&&adminBtn.parentNode) adminBtn.parentNode.removeChild(adminBtn); adminBtn=null; return; }
   if(adminBtn||!document.body) return;
   adminBtn=document.createElement('button'); adminBtn.type='button'; adminBtn.id='jy-adm'; adminBtn.textContent='👥 '+t('adm');
@@ -640,11 +643,23 @@ function webBtn(){
   if(an&&an.parentNode) an.parentNode.insertBefore(b,an); else { b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:99999'; document.body.appendChild(b); }
 }
 function init(){
+  if(FRAMED){ var fa=auth(); if(fa) pull(fa); return; }
   var m=/[#&]jh=([^&]+)/.exec(location.hash||'');
   if(m&&!initData){ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){} sessionStorage.removeItem('jy-srv-r'); ui(); pull({handoff:decodeURIComponent(m[1])}); return; }
   ui(); var a=auth(); if(a) pull(a); else gate('');
   if(initData) setTimeout(webBtn,400);
 }
+if(!FRAMED) window.__jyAuth=function(){ if(initData) return {initData:initData}; if(token) return {token:token}; return null; };
+if(FRAMED){ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.defaultPrevented) return;
+  var href=a.getAttribute('href')||''; if(/^(#|javascript:|mailto:|tel:)/.test(href)) return;
+  var u; try{ u=new URL(href,location.href); }catch(x){ return; } if(u.origin!==location.origin) return;
+  var f=u.pathname.split('/').pop(), me=location.pathname.split('/').pop(), c=(/^(mmds|aacm)-/.exec(me)||[])[1], h=u.hash.replace(/^#/,''), go=null;
+  try{ go=window.parent.__jyGo; }catch(x){}
+  if(c&&go&&f===c+'-easy.html'){ e.preventDefault(); go('easy',h); return; }
+  if(c&&go&&(f===c+'-trainer.html'||f===c+'.html')){ e.preventDefault(); go('trainer',h); return; }
+  if(/^(index|imsds|mmds|aacm)\.html$/.test(f)){ e.preventDefault(); try{ window.top.location.href=u.href; }catch(x){ location.href=u.href; } }
+},true); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script></body></html>
