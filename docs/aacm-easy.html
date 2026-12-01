@@ -471,6 +471,7 @@ let lang='ru';try{lang=localStorage.getItem('study-lang')==='en'?'en':'ru'}catch
 const KEY='aacm-easy-v1';
 let S={pos:{},quiz:{},done:{}};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.__jyComplete=()=>{TOPICS.forEach(t=>{S.done[t.id]=true});save()};
 const T=()=>lang==='en'?TOPICS_EN:TOPICS, U=()=>UI[lang];
 let cur=TOPICS[0].id;
 const side=document.getElementById('side'),view=document.getElementById('view');
@@ -630,6 +631,57 @@ function admBtn(){
   adminBtn.style.cssText='position:fixed;left:14px;bottom:14px;z-index:99999;font:600 12px Onest,system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid rgba(128,128,128,.35);background:#1b1d1b;color:#e9ece6;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.25)';
   adminBtn.onclick=adminPanel; document.body.appendChild(adminBtn);
 }
+
+var COURSES={
+ imsds:{files:['imsds.html'],emoji:'🧾',ru:'Верховный аудитор Вселенной',en:'Supreme Auditor of the Universe',sub:{ru:'Ты сертифицирован самим собой.',en:'You are certified by yourself.'}},
+ mmds:{files:['mmds-easy.html','mmds-trainer.html'],emoji:'👑',ru:'Король математики',en:'King of Mathematics',sub:{ru:'Матрицы падают ниц.',en:'Matrices bow before you.'}},
+ aacm:{files:['aacm-easy.html','aacm-trainer.html'],emoji:'🕸️',ru:'Повелитель графов и хабов',en:'Lord of Graphs and Hubs',sub:{ru:'Даже Дейкстра спрашивает у тебя дорогу.',en:'Even Dijkstra asks you for directions.'}}};
+function hasTitle(c){ try{ return LS.getItem('study-title-'+c)==='1'; }catch(e){ return false; } }
+function setTitle(c){ try{ LS.setItem('study-title-'+c,'1'); }catch(e){} }
+function congrats(c){
+  var C=COURSES[c]; if(!C||!document.body) return; var en=lang()==='en';
+  var o=document.createElement('div'); o.style.cssText='position:fixed;inset:0;z-index:2147483200;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px';
+  var b=document.createElement('div'); b.style.cssText='background:#fff;color:#17181C;border-radius:20px;max-width:380px;width:100%;padding:26px 22px;text-align:center;font:15px/1.45 Onest,system-ui,sans-serif';
+  var e=document.createElement('div'); e.style.cssText='font-size:64px;line-height:1'; e.textContent=C.emoji;
+  var h=document.createElement('div'); h.style.cssText='font:600 13px Onest,system-ui,sans-serif;color:#5D5F69;margin-top:10px'; h.textContent=en?'Course completed! You are now':'Курс пройден! Отныне ты';
+  var t=document.createElement('div'); t.style.cssText='font:700 24px Unbounded,Onest,system-ui,sans-serif;margin:6px 0 8px'; t.textContent=C[en?'en':'ru'];
+  var u=document.createElement('div'); u.style.cssText='color:#5D5F69;margin-bottom:16px'; u.textContent=C.sub[en?'en':'ru'];
+  var x=document.createElement('button'); x.type='button'; x.textContent=en?'Hooray':'Ура'; x.style.cssText='border:0;border-radius:999px;background:#557546;color:#fff;padding:11px 28px;font:600 15px Onest,system-ui,sans-serif;cursor:pointer';
+  x.onclick=function(){ document.body.removeChild(o); }; o.onclick=function(ev){ if(ev.target===o) document.body.removeChild(o); };
+  b.appendChild(e); b.appendChild(h); b.appendChild(t); b.appendChild(u); b.appendChild(x); o.appendChild(b); document.body.appendChild(o);
+}
+function finish(c){
+  var C=COURSES[c]; if(!C) return; var en=lang()==='en';
+  if(!confirm(en?'Mark every topic of this course as studied?':'Отметить все темы этого курса как пройденные?')) return;
+  var me=location.pathname.split('/').pop(), todo=C.files.length, frames=[];
+  function end(){ setTitle(c); push(); setTimeout(function(){ frames.forEach(function(f){ if(f.parentNode) f.parentNode.removeChild(f); }); try{ sessionStorage.setItem('jy-congrats',c); }catch(e){} location.reload(); },900); }
+  function one(){ todo--; if(todo<=0) setTimeout(end,2600); }
+  C.files.forEach(function(f){
+    if(f===me&&window.__jyComplete){ try{ window.__jyComplete(); }catch(e){} one(); return; }
+    var ifr=document.createElement('iframe'); ifr.style.cssText='position:fixed;width:0;height:0;border:0;visibility:hidden'; ifr.src=f;
+    ifr.onload=function(){ try{ if(ifr.contentWindow.__jyComplete) ifr.contentWindow.__jyComplete(); }catch(e){} one(); };
+    document.body.appendChild(ifr); frames.push(ifr);
+  });
+}
+if(!FRAMED){ window.__jyFinish=finish; window.__jyHasTitle=hasTitle; window.__jySetTitle=setTitle; window.__jyCourses=COURSES; window.__jyCongrats=congrats; }
+
+function finLabel(el){
+  var c=el.getAttribute('data-finish'),C=COURSES[c]; if(!C) return; var en=lang()==='en';
+  el.textContent=hasTitle(c)?('🏆 '+C[en?'en':'ru']):('🏁 '+(en?'Course completed':'Прошёл курс'));
+  el.title=hasTitle(c)?(en?'Your title for finishing the course':'Твоё звание за прохождение курса'):(en?'Marks every topic as studied':'Отметит все темы как пройденные');
+}
+function finMount(){
+  document.querySelectorAll('[data-finish]').forEach(function(el){
+    if(!el.__fm){ el.__fm=1; el.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); var c=el.getAttribute('data-finish'); if(hasTitle(c)) congrats(c); else finish(c); }); }
+    finLabel(el);
+  });
+}
+if(!FRAMED){
+  window.__jyFinMount=finMount;
+  var mo=new MutationObserver(function(){ if(document.querySelector('[data-finish]:not([data-fm])')){ document.querySelectorAll('[data-finish]').forEach(function(e){ e.setAttribute('data-fm','1'); }); finMount(); } });
+  document.addEventListener('DOMContentLoaded',function(){ finMount(); document.querySelectorAll('[data-finish]').forEach(function(e){e.setAttribute('data-fm','1')}); mo.observe(document.body,{childList:true,subtree:true}); });
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-langsw] [data-l]')) setTimeout(finMount,60); });
+}
 document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') push(); });
 function openWeb(){
   var base=location.href.split('#')[0].replace(/[^\/]*$/,'')+'index.html';
@@ -643,6 +695,7 @@ function webBtn(){
   if(an&&an.parentNode) an.parentNode.insertBefore(b,an); else { b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:99999'; document.body.appendChild(b); }
 }
 function init(){
+  if(!FRAMED){ try{ var cg=sessionStorage.getItem('jy-congrats'); if(cg){ sessionStorage.removeItem('jy-congrats'); setTimeout(function(){ congrats(cg); },600); } }catch(e){} }
   if(FRAMED){ var fa=auth(); if(fa) pull(fa); return; }
   var m=/[#&]jh=([^&]+)/.exec(location.hash||'');
   if(m&&!initData){ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){} sessionStorage.removeItem('jy-srv-r'); ui(); pull({handoff:decodeURIComponent(m[1])}); return; }

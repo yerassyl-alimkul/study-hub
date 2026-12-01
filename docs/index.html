@@ -134,7 +134,7 @@ h1{font:600 clamp(28px,5vw,44px)/1.1 Unbounded,sans-serif;margin:10px 0 8px}h1 e
 .c:hover{transform:translateY(-3px)}.c .k{font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
 .c h2{font:600 24px/1.2 Unbounded,sans-serif;margin:0}.c p{margin:0;opacity:.85}.c .st{margin-top:auto;font:600 14px Onest;display:flex;justify-content:space-between;align-items:center}
 :root[data-theme="dark"]{--bg:#121315;--ink:#F1F1EE;--muted:#A5A7B0;--line:#2C2E34;--green:#8DB57B;--card:#1B1C20}
-.c{--ink:#17181C}
+.c{--ink:#17181C}.fin{margin-top:10px;align-self:flex-start;border:0;border-radius:999px;background:#17181C;color:#fff;padding:9px 16px;font:600 13px Onest,system-ui,sans-serif;cursor:pointer}.fin:hover{opacity:.85}
 .bar{height:6px;border-radius:3px;background:rgba(23,24,28,.15);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#17181C;width:0}
 .how{margin:28px 0 0;border:1px solid var(--line);border-radius:20px;padding:6px 20px;background:var(--card);max-width:760px}.how summary{cursor:pointer;font:700 15px Onest,system-ui,sans-serif;padding:12px 0;list-style:none}.how summary::-webkit-details-marker{display:none}.how summary:after{content:"＋";float:right;color:var(--muted)}.how[open] summary:after{content:"−"}.how ol{margin:0 0 14px;padding-left:20px;color:var(--muted);line-height:1.6}.how li{margin:8px 0}.how b{color:var(--ink)}
 </style></head><body>
@@ -145,9 +145,9 @@ h1{font:600 clamp(28px,5vw,44px)/1.1 Unbounded,sans-serif;margin:10px 0 8px}h1 e
 <h1 data-ru="Выбери <em>предмет</em>" data-en="Pick a <em>course</em>"></h1>
 <p class="sub" data-ru="Три предмета в одном стиле. Прогресс и язык сохраняются в твоём Telegram-аккаунте и совпадают на всех устройствах." data-en="Three courses share one design. Progress and language are saved to your Telegram account and follow you across devices."></p>
 <div class="grid">
-<a class="c" style="background:#E2D47E" href="imsds.html"><span class="k">IMSDS · Prof. Mondello</span><h2>Integrated Management Systems</h2><p data-ru="15 уроков, тренажёр на 86 вопросов, устные, шпаргалка." data-en="15 lessons, 86-question trainer, oral questions, cheat sheet."></p><div class="st"><span id="p1">0/15</span><span>→</span></div><div class="bar"><i id="b1"></i></div></a>
-<a class="c" style="background:#A9C89D" href="mmds.html"><span class="k">MMMDS · Prof. Gorgone</span><h2>Mathematical Models</h2><p data-ru="Лёгкий курс на 27 тем с выводами формул и эталонными ответами, плюс тренажёр: генераторы задач, мок-экзамены, устные вопросы." data-en="Easy course with 27 topics, derivations and model answers, plus the trainer: problem generators, mock exams, oral questions."></p><div class="st"><span id="p2">0/21</span><span>→</span></div><div class="bar"><i id="b2"></i></div></a>
-<a class="c" style="background:#DCE5FB" href="aacm.html"><span class="k">AACM · Prof. Fiumara</span><h2>Algorithms &amp; Computational Models</h2><p data-ru="Лёгкий курс простыми словами (13 тем) и тренажёр: ответы E1–E15, тренажёр кода (22 задачи), пробные экзамены." data-en="Easy course in plain words (13 topics) and the trainer: model answers E1–E15, code trainer (22 tasks), mock exams."></p><div class="st"><span id="p3">0/15</span><span>→</span></div><div class="bar"><i id="b3"></i></div></a>
+<a class="c" style="background:#E2D47E" href="imsds.html"><span class="k">IMSDS · Prof. Mondello</span><h2>Integrated Management Systems</h2><p data-ru="18 уроков, тренажёр на 175 вопросов, устные, шпаргалка." data-en="18 lessons, 175-question trainer, oral questions, cheat sheet."></p><div class="st"><span id="p1">0/18</span><span>→</span></div><div class="bar"><i id="b1"></i></div><button type="button" class="fin" data-finish="imsds"></button></a>
+<a class="c" style="background:#A9C89D" href="mmds.html"><span class="k">MMMDS · Prof. Gorgone</span><h2>Mathematical Models</h2><p data-ru="Лёгкий курс на 27 тем с выводами формул и эталонными ответами, плюс тренажёр: генераторы задач, мок-экзамены, устные вопросы." data-en="Easy course with 27 topics, derivations and model answers, plus the trainer: problem generators, mock exams, oral questions."></p><div class="st"><span id="p2">0/21</span><span>→</span></div><div class="bar"><i id="b2"></i></div><button type="button" class="fin" data-finish="mmds"></button></a>
+<a class="c" style="background:#DCE5FB" href="aacm.html"><span class="k">AACM · Prof. Fiumara</span><h2>Algorithms &amp; Computational Models</h2><p data-ru="Лёгкий курс простыми словами (13 тем) и тренажёр: ответы E1–E15, тренажёр кода (22 задачи), пробные экзамены." data-en="Easy course in plain words (13 topics) and the trainer: model answers E1–E15, code trainer (22 tasks), mock exams."></p><div class="st"><span id="p3">0/15</span><span>→</span></div><div class="bar"><i id="b3"></i></div><button type="button" class="fin" data-finish="aacm"></button></a>
 </div>
 <details class="how"><summary data-ru="Как пользоваться и как перенести прогресс" data-en="How it works and how to sync progress"></summary>
 <ol data-ru="<li><b>В Telegram:</b> кнопка «website» слева от поля ввода у бота открывает этот хаб. Прогресс и язык сохраняются на твой аккаунт сами.</li><li><b>Сайт в браузере:</b> <a href='https://yerassyl-alimkul.github.io/study-hub/index.html'>yerassyl-alimkul.github.io/study-hub</a>. Нажми «Войти через Telegram» справа внизу, и прогресс подтянется.</li><li><b>Быстрее всего:</b> в шапке здесь есть кнопка ↗. Она открывает сайт в браузере сразу под твоим аккаунтом, без входа.</li><li>Всё общее: отметил в Telegram, видно на сайте, и наоборот.</li>" data-en="<li><b>In Telegram:</b> the “website” button next to the message field in the bot opens this hub. Progress and language are saved to your account automatically.</li><li><b>Website in a browser:</b> <a href='https://yerassyl-alimkul.github.io/study-hub/index.html'>yerassyl-alimkul.github.io/study-hub</a>. Tap “Sign in with Telegram” at the bottom right and your progress loads.</li><li><b>Fastest:</b> the ↗ button in the header here opens the website in your browser already signed in.</li><li>It is all shared: what you mark in Telegram shows on the site, and the other way round.</li>"></ol></details>
@@ -160,7 +160,7 @@ h1{font:600 clamp(28px,5vw,44px)/1.1 Unbounded,sans-serif;margin:10px 0 8px}h1 e
  paint();
  function cnt(k){try{var s=JSON.parse(localStorage.getItem(k)||'{}');return Object.keys(s.done||{}).filter(function(i){return s.done[i]}).length}catch(e){return 0}}
  var a=cnt('imsds-studio-v1'),b=cnt('mmmds-studio-v1'),c=cnt('aacm-studio-v1');
- document.getElementById('p1').textContent=a+'/15';document.getElementById('b1').style.width=(a/15*100)+'%';
+ document.getElementById('p1').textContent=a+'/18';document.getElementById('b1').style.width=(a/18*100)+'%';
  document.getElementById('p2').textContent=b+'/21';document.getElementById('b2').style.width=(b/21*100)+'%';
  document.getElementById('p3').textContent=c+'/15';document.getElementById('b3').style.width=(c/15*100)+'%';
 })();
@@ -283,6 +283,57 @@ function admBtn(){
   adminBtn.style.cssText='position:fixed;left:14px;bottom:14px;z-index:99999;font:600 12px Onest,system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid rgba(128,128,128,.35);background:#1b1d1b;color:#e9ece6;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.25)';
   adminBtn.onclick=adminPanel; document.body.appendChild(adminBtn);
 }
+
+var COURSES={
+ imsds:{files:['imsds.html'],emoji:'🧾',ru:'Верховный аудитор Вселенной',en:'Supreme Auditor of the Universe',sub:{ru:'Ты сертифицирован самим собой.',en:'You are certified by yourself.'}},
+ mmds:{files:['mmds-easy.html','mmds-trainer.html'],emoji:'👑',ru:'Король математики',en:'King of Mathematics',sub:{ru:'Матрицы падают ниц.',en:'Matrices bow before you.'}},
+ aacm:{files:['aacm-easy.html','aacm-trainer.html'],emoji:'🕸️',ru:'Повелитель графов и хабов',en:'Lord of Graphs and Hubs',sub:{ru:'Даже Дейкстра спрашивает у тебя дорогу.',en:'Even Dijkstra asks you for directions.'}}};
+function hasTitle(c){ try{ return LS.getItem('study-title-'+c)==='1'; }catch(e){ return false; } }
+function setTitle(c){ try{ LS.setItem('study-title-'+c,'1'); }catch(e){} }
+function congrats(c){
+  var C=COURSES[c]; if(!C||!document.body) return; var en=lang()==='en';
+  var o=document.createElement('div'); o.style.cssText='position:fixed;inset:0;z-index:2147483200;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px';
+  var b=document.createElement('div'); b.style.cssText='background:#fff;color:#17181C;border-radius:20px;max-width:380px;width:100%;padding:26px 22px;text-align:center;font:15px/1.45 Onest,system-ui,sans-serif';
+  var e=document.createElement('div'); e.style.cssText='font-size:64px;line-height:1'; e.textContent=C.emoji;
+  var h=document.createElement('div'); h.style.cssText='font:600 13px Onest,system-ui,sans-serif;color:#5D5F69;margin-top:10px'; h.textContent=en?'Course completed! You are now':'Курс пройден! Отныне ты';
+  var t=document.createElement('div'); t.style.cssText='font:700 24px Unbounded,Onest,system-ui,sans-serif;margin:6px 0 8px'; t.textContent=C[en?'en':'ru'];
+  var u=document.createElement('div'); u.style.cssText='color:#5D5F69;margin-bottom:16px'; u.textContent=C.sub[en?'en':'ru'];
+  var x=document.createElement('button'); x.type='button'; x.textContent=en?'Hooray':'Ура'; x.style.cssText='border:0;border-radius:999px;background:#557546;color:#fff;padding:11px 28px;font:600 15px Onest,system-ui,sans-serif;cursor:pointer';
+  x.onclick=function(){ document.body.removeChild(o); }; o.onclick=function(ev){ if(ev.target===o) document.body.removeChild(o); };
+  b.appendChild(e); b.appendChild(h); b.appendChild(t); b.appendChild(u); b.appendChild(x); o.appendChild(b); document.body.appendChild(o);
+}
+function finish(c){
+  var C=COURSES[c]; if(!C) return; var en=lang()==='en';
+  if(!confirm(en?'Mark every topic of this course as studied?':'Отметить все темы этого курса как пройденные?')) return;
+  var me=location.pathname.split('/').pop(), todo=C.files.length, frames=[];
+  function end(){ setTitle(c); push(); setTimeout(function(){ frames.forEach(function(f){ if(f.parentNode) f.parentNode.removeChild(f); }); try{ sessionStorage.setItem('jy-congrats',c); }catch(e){} location.reload(); },900); }
+  function one(){ todo--; if(todo<=0) setTimeout(end,2600); }
+  C.files.forEach(function(f){
+    if(f===me&&window.__jyComplete){ try{ window.__jyComplete(); }catch(e){} one(); return; }
+    var ifr=document.createElement('iframe'); ifr.style.cssText='position:fixed;width:0;height:0;border:0;visibility:hidden'; ifr.src=f;
+    ifr.onload=function(){ try{ if(ifr.contentWindow.__jyComplete) ifr.contentWindow.__jyComplete(); }catch(e){} one(); };
+    document.body.appendChild(ifr); frames.push(ifr);
+  });
+}
+if(!FRAMED){ window.__jyFinish=finish; window.__jyHasTitle=hasTitle; window.__jySetTitle=setTitle; window.__jyCourses=COURSES; window.__jyCongrats=congrats; }
+
+function finLabel(el){
+  var c=el.getAttribute('data-finish'),C=COURSES[c]; if(!C) return; var en=lang()==='en';
+  el.textContent=hasTitle(c)?('🏆 '+C[en?'en':'ru']):('🏁 '+(en?'Course completed':'Прошёл курс'));
+  el.title=hasTitle(c)?(en?'Your title for finishing the course':'Твоё звание за прохождение курса'):(en?'Marks every topic as studied':'Отметит все темы как пройденные');
+}
+function finMount(){
+  document.querySelectorAll('[data-finish]').forEach(function(el){
+    if(!el.__fm){ el.__fm=1; el.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); var c=el.getAttribute('data-finish'); if(hasTitle(c)) congrats(c); else finish(c); }); }
+    finLabel(el);
+  });
+}
+if(!FRAMED){
+  window.__jyFinMount=finMount;
+  var mo=new MutationObserver(function(){ if(document.querySelector('[data-finish]:not([data-fm])')){ document.querySelectorAll('[data-finish]').forEach(function(e){ e.setAttribute('data-fm','1'); }); finMount(); } });
+  document.addEventListener('DOMContentLoaded',function(){ finMount(); document.querySelectorAll('[data-finish]').forEach(function(e){e.setAttribute('data-fm','1')}); mo.observe(document.body,{childList:true,subtree:true}); });
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-langsw] [data-l]')) setTimeout(finMount,60); });
+}
 document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') push(); });
 function openWeb(){
   var base=location.href.split('#')[0].replace(/[^\/]*$/,'')+'index.html';
@@ -296,6 +347,7 @@ function webBtn(){
   if(an&&an.parentNode) an.parentNode.insertBefore(b,an); else { b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:99999'; document.body.appendChild(b); }
 }
 function init(){
+  if(!FRAMED){ try{ var cg=sessionStorage.getItem('jy-congrats'); if(cg){ sessionStorage.removeItem('jy-congrats'); setTimeout(function(){ congrats(cg); },600); } }catch(e){} }
   if(FRAMED){ var fa=auth(); if(fa) pull(fa); return; }
   var m=/[#&]jh=([^&]+)/.exec(location.hash||'');
   if(m&&!initData){ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){} sessionStorage.removeItem('jy-srv-r'); ui(); pull({handoff:decodeURIComponent(m[1])}); return; }
