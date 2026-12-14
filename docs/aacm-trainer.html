@@ -1,4 +1,17 @@
-<!doctype html><html><head><style id="jy-lockcss">html.jy-lock body>*:not(#jy-gate){display:none!important}html.jy-lock{background:#FBFBFA}</style><script id="jy-lock">(function(){if(window.top===window){var m=/^(mmds|aacm)-(easy|trainer)\.html$/.exec(location.pathname.split('/').pop());if(m){document.documentElement.style.display='none';location.replace(m[1]+'.html#'+m[2]+(location.hash?'/'+location.hash.slice(1):''))}}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><style id="jy-lockcss">html.jy-lock body>*:not(#jy-gate){display:none!important}html.jy-lock{background:#FBFBFA}</style><script id="jy-lock">(function(){if(window.top===window){var m=/^(mmds|aacm)-(easy|trainer)\.html$/.exec(location.pathname.split('/').pop());if(m){document.documentElement.style.display='none';location.replace(m[1]+'.html#'+m[2]+(location.hash?'/'+location.hash.slice(1):''))}}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="jy-navfix">
+#tabs{flex:none}#tabs button{white-space:nowrap;flex:none}
+#bar{overflow-x:auto;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar .fin,#bar .subj{flex:none}
+.pill{flex-wrap:nowrap!important;overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:none}.pill::-webkit-scrollbar{display:none}
+.pill button,.pill a{white-space:nowrap;flex:none}
+@media(max-width:560px){#bar{gap:6px}#tabs button{padding:6px 9px;font-size:12px}#bar .fin{padding:6px 9px;margin-right:0}}
+#side button,#side a,.side a{align-items:center!important}
+#side .t,.side .t{flex:1;min-width:0;overflow-wrap:anywhere}
+#side button .n{padding-top:0!important}
+#side .ck,.side .ck,.side a .ck{flex:none;margin-left:auto;width:20px!important;height:20px!important;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--line,var(--edge,#c9cbc2))!important;display:grid;place-items:center;font-size:11px;line-height:1;cursor:pointer;color:#fff!important;background:transparent}
+#side .ck.on,.side .ck.on,.side a .ck.on{background:var(--green,var(--ok,#557546))!important;border-color:var(--green,var(--ok,#557546))!important}
+#side .ck:hover,.side .ck:hover{border-color:var(--green,var(--ok,#557546))!important}
+#side a .n[data-ck]{cursor:pointer}#side a .n[data-ck]:hover{box-shadow:0 0 0 2px var(--ink)}
+</style></head><body>
 <title>AACM · JulYera study hub</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2241,10 +2254,11 @@ function renderSide(active) {
   WEEKS.forEach(w => {
     h += `<h4>${w.name}</h4>`;
     w.ids.forEach(id => { const l = byId[id]; if (!l) return;
-      h += `<a href="#${id}" data-route="${id}"><span class="id">${id.toUpperCase()}</span><span class="t">${esc(l.menu)}${l.star ? ' <span class="star">' + l.star + '</span>' : ''}</span><span class="ck ${ST.done[id] ? 'on' : ''}">${ST.done[id] ? '✓' : ''}</span></a>`; });
+      h += `<a href="#${id}" data-route="${id}"><span class="id">${id.toUpperCase()}</span><span class="t">${esc(l.menu)}${l.star ? ' <span class="star">' + l.star + '</span>' : ''}</span><span class="ck ${ST.done[id] ? 'on' : ''}" data-ck="${id}" title="Отметить">${ST.done[id] ? '✓' : ''}</span></a>`; });
   });
   h += `<h4>Практика</h4><a class="big" href="#trainer" data-route="trainer"><span class="ic">›_</span><span class="t">Тренажёр кода</span></a>`;
   side.innerHTML = h;
+  { const sst = side.scrollTop; side.scrollTop = sst; side.querySelectorAll('.ck[data-ck]').forEach(c => c.onclick = e => { e.preventDefault(); e.stopPropagation(); const id = c.dataset.ck; ST.done[id] = !ST.done[id]; save(); const st2 = side.scrollTop, wo = side.classList.contains('open'); route(); if (wo) side.classList.add('open'); side.scrollTop = st2; }); }
   side.querySelectorAll('a').forEach(a => { if (a.dataset.route === active) a.setAttribute('aria-current', 'page'); a.addEventListener('click', () => closeMenu()); });
 }
 const menuBtn = document.getElementById('menuBtn');

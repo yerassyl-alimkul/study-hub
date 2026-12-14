@@ -374,7 +374,20 @@ html[data-lang="en"] .l-ru,html[data-lang="ru"] .l-en{display:none!important}
 .top .swapapp{font:600 12px Onest,system-ui,sans-serif;color:#5D5F69;text-decoration:none;border:1px solid #E6E6E1;padding:6px 11px;border-radius:999px;white-space:nowrap;background:#fff}
 .top .swapapp:hover{color:#557546;border-color:#557546}
 </style>
-</head>
+<style id="jy-navfix">
+#tabs{flex:none}#tabs button{white-space:nowrap;flex:none}
+#bar{overflow-x:auto;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar .fin,#bar .subj{flex:none}
+.pill{flex-wrap:nowrap!important;overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:none}.pill::-webkit-scrollbar{display:none}
+.pill button,.pill a{white-space:nowrap;flex:none}
+@media(max-width:560px){#bar{gap:6px}#tabs button{padding:6px 9px;font-size:12px}#bar .fin{padding:6px 9px;margin-right:0}}
+#side button,#side a,.side a{align-items:center!important}
+#side .t,.side .t{flex:1;min-width:0;overflow-wrap:anywhere}
+#side button .n{padding-top:0!important}
+#side .ck,.side .ck,.side a .ck{flex:none;margin-left:auto;width:20px!important;height:20px!important;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--line,var(--edge,#c9cbc2))!important;display:grid;place-items:center;font-size:11px;line-height:1;cursor:pointer;color:#fff!important;background:transparent}
+#side .ck.on,.side .ck.on,.side a .ck.on{background:var(--green,var(--ok,#557546))!important;border-color:var(--green,var(--ok,#557546))!important}
+#side .ck:hover,.side .ck:hover{border-color:var(--green,var(--ok,#557546))!important}
+#side a .n[data-ck]{cursor:pointer}#side a .n[data-ck]:hover{box-shadow:0 0 0 2px var(--ink)}
+</style></head>
 <body>
 <div class="tip" id="tip"></div>
 <div class="app">
@@ -1245,9 +1258,10 @@ function buildSide() {
   let h = '', g = '';
   const dn = LESSONS.filter(l => ST.done[l.id]).length;
   h += `<div class="prog" title="пройдено ${dn} из ${LESSONS.length}"><i style="width:${dn / LESSONS.length * 100}%"></i></div>`;
-  LESSONS.forEach((l, i) => { if (l.group !== g) { g = l.group; h += `<h4>${g}</h4>`; } h += `<a href="#${l.id}" data-id="${l.id}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${l.menu}</span><span class="ck ${ST.done[l.id] ? 'on' : ''}">${ST.done[l.id] ? '✓' : ''}</span></a>`; });
+  LESSONS.forEach((l, i) => { if (l.group !== g) { g = l.group; h += `<h4>${g}</h4>`; } h += `<a href="#${l.id}" data-id="${l.id}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${l.menu}</span><span class="ck ${ST.done[l.id] ? 'on' : ''}" data-ck="${l.id}" title="Отметить">${ST.done[l.id] ? '✓' : ''}</span></a>`; });
   h += `<h4>Дальше: часть 2 и часть 3</h4><a class="soon" href="#home"><span class="n">··</span><span class="t">ISO/IEC 27001, риски ИБ, аудит, интеграция (материалов пока нет)</span></a>`;
-  $('#side').innerHTML = h;
+  const sst = $('#side').scrollTop; $('#side').innerHTML = h; $('#side').scrollTop = sst;
+  $('#side').querySelectorAll('.ck[data-ck]').forEach(c => c.onclick = e => { e.preventDefault(); e.stopPropagation(); const id = c.dataset.ck; ST.done[id] = !ST.done[id]; save(KS, ST); const st2 = $('#side').scrollTop, wo = $('#side').classList.contains('open'); buildSide(); route(); if (wo) $('#side').classList.add('open'); $('#side').scrollTop = st2; });
   [...document.querySelectorAll('#side a[data-id]')].forEach(a => a.setAttribute('aria-current', a.dataset.id === (location.hash || '').slice(1) ? 'page' : 'false'));
 }
 $('#menuBtn').onclick = () => { const o = $('#side').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); };

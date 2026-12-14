@@ -123,7 +123,20 @@ details.o2 .ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--lin
 .subj{position:relative}.subj summary{list-style:none;cursor:pointer;font:600 12px Onest,system-ui,sans-serif;color:#5D5F69;border:1px solid #E6E6E1;padding:6px 11px;border-radius:999px;white-space:nowrap;background:#fff}.subj summary::-webkit-details-marker{display:none}.subj[open] summary,.subj summary:hover{color:#557546;border-color:#557546}.subjm{position:absolute;right:0;top:calc(100% + 6px);min-width:190px;background:#fff;border:1px solid #E6E6E1;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:99990;display:flex;flex-direction:column;gap:2px}.subjm small{padding:6px 10px 4px;color:#8a8c95;font:600 11px Onest,system-ui,sans-serif}.subjm a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;color:#17181C;text-decoration:none;font:600 13px Onest,system-ui,sans-serif}.subjm a i{width:10px;height:10px;border-radius:50%;flex:none}.subjm a:hover{background:#F0F2EC}.subjm a.cur{background:#E8EFE2;color:#557546}.subj .en{display:none}html[data-lang="en"] .subj .ru{display:none}html[data-lang="en"] .subj .en{display:inline}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-</head>
+<style id="jy-navfix">
+#tabs{flex:none}#tabs button{white-space:nowrap;flex:none}
+#bar{overflow-x:auto;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar .fin,#bar .subj{flex:none}
+.pill{flex-wrap:nowrap!important;overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:none}.pill::-webkit-scrollbar{display:none}
+.pill button,.pill a{white-space:nowrap;flex:none}
+@media(max-width:560px){#bar{gap:6px}#tabs button{padding:6px 9px;font-size:12px}#bar .fin{padding:6px 9px;margin-right:0}}
+#side button,#side a,.side a{align-items:center!important}
+#side .t,.side .t{flex:1;min-width:0;overflow-wrap:anywhere}
+#side button .n{padding-top:0!important}
+#side .ck,.side .ck,.side a .ck{flex:none;margin-left:auto;width:20px!important;height:20px!important;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--line,var(--edge,#c9cbc2))!important;display:grid;place-items:center;font-size:11px;line-height:1;cursor:pointer;color:#fff!important;background:transparent}
+#side .ck.on,.side .ck.on,.side a .ck.on{background:var(--green,var(--ok,#557546))!important;border-color:var(--green,var(--ok,#557546))!important}
+#side .ck:hover,.side .ck:hover{border-color:var(--green,var(--ok,#557546))!important}
+#side a .n[data-ck]{cursor:pointer}#side a .n[data-ck]:hover{box-shadow:0 0 0 2px var(--ink)}
+</style></head>
 <body>
 <header class="top">
   <button class="menu" id="menu"></button>
@@ -209,7 +222,7 @@ function calcHTML(id){const c=CALCS[id];return '<div class="calc" data-calc="'+i
 function calcRun(el){const c=CALCS[el.dataset.calc],v={};el.querySelectorAll('input').forEach(i=>{v[i.dataset.k]=parseFloat(i.value)||0});const o=c.out(v);let h='',x='';o.forEach(r=>{if(r.html){x+=r.html;return}h+='<div class="o '+(r[2]||'')+'"><span>'+L(r[0])+'</span><b>'+r[1]+'</b></div>'});el.querySelector('.out').innerHTML=h;el.querySelector('.xtra').innerHTML=x}
 /* ---------- renderers ---------- */
 const stat=()=>{const nd=D.topics.filter(t=>S.done[t.id]).length,qa=D.quiz.filter((q,i)=>S.quiz[i]!=null).length,qo=D.quiz.filter((q,i)=>S.quiz[i]===q.a).length,ok=D.oral.filter((q,i)=>S.oral[i]).length;return{nd,qa,qo,ok}};
-function renderSide(){const u=U();side.innerHTML='<button data-go="home" '+(view==='home'?'aria-current="true"':'')+'><span class="n">◎</span>'+u.home+'</button>'+D.topics.map(t=>'<button data-go="'+t.id+'" '+(view===t.id?'aria-current="true"':'')+'><span class="n">'+t.n+'</span><span>'+L(t.title)+'</span>'+(S.done[t.id]?'<span class="ck">✓</span>':'')+'</button>').join('');
+function renderSide(){const u=U();side.innerHTML='<button data-go="home" '+(view==='home'?'aria-current="true"':'')+'><span class="n">◎</span>'+u.home+'</button>'+D.topics.map(t=>'<button data-go="'+t.id+'" '+(view===t.id?'aria-current="true"':'')+'><span class="n">'+t.n+'</span><span>'+L(t.title)+'</span>'+'<span class="ck'+(S.done[t.id]?' on':'')+'" data-done="'+t.id+'" role="checkbox" aria-checked="'+(S.done[t.id]?'true':'false')+'">'+(S.done[t.id]?'✓':'')+'</span>'+'</button>').join('');
  $('#menu').textContent=u.topics;
  pill.innerHTML=[['home',u.home],['quiz',u.quiz],['oral',u.oral],['gloss',u.gloss],['cheat',u.cheat]].map(x=>'<button data-go="'+x[0]+'" aria-pressed="'+((view===x[0])||(x[0]==='home'&&/^t\d/.test(view)))+'">'+x[1]+'</button>').join('')}
 const KIND={num:'kNum',story:'kStory',formula:'kFormula',read:'kRead'};
@@ -257,8 +270,7 @@ function render(){
 function go(x){if(('#'+x)===location.hash)render();else location.hash=x}
 window.addEventListener('hashchange',render);
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
- const d=e.target.closest('[data-done]');if(d){S.done[d.dataset.done]=!S.done[d.dataset.done];save();render();return}
+ const d=e.target.closest('[data-done]');if(d){S.done[d.dataset.done]=!S.done[d.dataset.done];save();render();return}  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const q=e.target.closest('[data-q]');if(q){S.quiz[q.dataset.q]=+q.dataset.o;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
  const r=e.target.closest('[data-qreset]');if(r){const f=r.dataset.qreset;D.quiz.forEach((x,i)=>{if(f==='all'||x.t===f)delete S.quiz[i]});save();render();return}
  const o=e.target.closest('[data-oral]');if(o){S.oral[o.dataset.oral]=!S.oral[o.dataset.oral];save();const op=[...document.querySelectorAll('details.o2[open]')].map(x=>x.id);render();op.forEach(id=>{const el=document.getElementById(id);if(el)el.open=true});return}

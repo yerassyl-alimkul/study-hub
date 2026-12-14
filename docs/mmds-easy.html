@@ -221,7 +221,20 @@ table.sym td:first-child{white-space:nowrap;font-weight:600;background:var(--cod
 .nb .ov{text-decoration:overline;padding:0 3px;margin:0 1px}
 .nb .box{border:2px solid var(--cm);border-radius:6px;padding:2px 10px;display:inline-block}
 @media(max-width:560px){.nb{padding-left:40px}.nb:before{left:26px}.nb .fm{font-size:18px}.nb .nt{width:100%}}
-.nbf{font-family:'Cambria Math','Times New Roman',Georgia,serif;font-style:italic;color:#1c2f7a}:root[data-theme=dark] .nbf{color:#cfe0ff}.card .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.card .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 5px 2px}.card .fr>span:last-child{padding:2px 5px 0}.card .sm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 3px}.card .sm>span{font-size:.55em}.card .sm b{font-size:1.5em;font-weight:400}.card .ov{text-decoration:overline;padding:0 3px;margin:0 1px}.k-proof{background:#F6D9A8}.card .warn{background:#FFF2C9;color:#3b3200;border-radius:12px;padding:10px 14px}:root[data-theme=dark] .card .warn{background:#3b3516;color:#F1E7B0}table.tbl,table.sym{border-collapse:collapse;width:100%;margin:10px 0;font-size:16px;display:block;overflow-x:auto}table.tbl th,table.tbl td,table.sym td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}table.tbl th{background:var(--code)}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap"></head><body>
+.nbf{font-family:'Cambria Math','Times New Roman',Georgia,serif;font-style:italic;color:#1c2f7a}:root[data-theme=dark] .nbf{color:#cfe0ff}.card .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.card .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 5px 2px}.card .fr>span:last-child{padding:2px 5px 0}.card .sm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 3px}.card .sm>span{font-size:.55em}.card .sm b{font-size:1.5em;font-weight:400}.card .ov{text-decoration:overline;padding:0 3px;margin:0 1px}.k-proof{background:#F6D9A8}.card .warn{background:#FFF2C9;color:#3b3200;border-radius:12px;padding:10px 14px}:root[data-theme=dark] .card .warn{background:#3b3516;color:#F1E7B0}table.tbl,table.sym{border-collapse:collapse;width:100%;margin:10px 0;font-size:16px;display:block;overflow-x:auto}table.tbl th,table.tbl td,table.sym td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}table.tbl th{background:var(--code)}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap"><style id="jy-navfix">
+#tabs{flex:none}#tabs button{white-space:nowrap;flex:none}
+#bar{overflow-x:auto;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar .fin,#bar .subj{flex:none}
+.pill{flex-wrap:nowrap!important;overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:none}.pill::-webkit-scrollbar{display:none}
+.pill button,.pill a{white-space:nowrap;flex:none}
+@media(max-width:560px){#bar{gap:6px}#tabs button{padding:6px 9px;font-size:12px}#bar .fin{padding:6px 9px;margin-right:0}}
+#side button,#side a,.side a{align-items:center!important}
+#side .t,.side .t{flex:1;min-width:0;overflow-wrap:anywhere}
+#side button .n{padding-top:0!important}
+#side .ck,.side .ck,.side a .ck{flex:none;margin-left:auto;width:20px!important;height:20px!important;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--line,var(--edge,#c9cbc2))!important;display:grid;place-items:center;font-size:11px;line-height:1;cursor:pointer;color:#fff!important;background:transparent}
+#side .ck.on,.side .ck.on,.side a .ck.on{background:var(--green,var(--ok,#557546))!important;border-color:var(--green,var(--ok,#557546))!important}
+#side .ck:hover,.side .ck:hover{border-color:var(--green,var(--ok,#557546))!important}
+#side a .n[data-ck]{cursor:pointer}#side a .n[data-ck]:hover{box-shadow:0 0 0 2px var(--ink)}
+</style></head><body>
 <header><a class="brand" href="index.html" aria-label="JulYera study hub"><span class="lgB"><span class="w">Jul<i>Y</i>era<u></u></span><span class="s"><s></s>study hub</span></span></a><span class="sp"></span><button class="menu" id="menu"></button>
 <span class="lang" data-langsw><button data-l="ru" aria-pressed="true">RU</button><button data-l="en" aria-pressed="false">EN</button></span></header>
 <div class="wrap"><nav id="side"></nav><main><div id="view"></div></main></div>
@@ -344,9 +357,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();side.classList.add('open');const q=document.getElementById('q');if(q)q.focus()}
 });
 function renderSide(){
-  side.innerHTML=`<div class="sbox"><input id="q" type="search" autocomplete="off" placeholder="${SX[lang].ph}"><div id="sres"></div></div><div class="ttl">${U().ttl}</div>`+T().map((t,i,A)=>(t.part&&(i===0||A[i-1].part!==t.part)?`<div class="ptt">${t.part}</div>`:'')+`<a data-id="${t.id}" class="${t.id===cur?'on':''} ${S.done[t.id]?'done':''}"><span class="n">${S.done[t.id]?'✓':(i||'?')}</span>${t.title}</a>`).join('')+
+  side.innerHTML=`<div class="sbox"><input id="q" type="search" autocomplete="off" placeholder="${SX[lang].ph}"><div id="sres"></div></div><div class="ttl">${U().ttl}</div>`+T().map((t,i,A)=>(t.part&&(i===0||A[i-1].part!==t.part)?`<div class="ptt">${t.part}</div>`:'')+`<a data-id="${t.id}" class="${t.id===cur?'on':''} ${S.done[t.id]?'done':''}"><span class="n" data-ck="${t.id}" title="Отметить">${S.done[t.id]?'✓':(i||'?')}</span>${t.title}</a>`).join('')+
   `<div class="links"><a href="mmds.html">${U().full}</a><a href="index.html">${U().hub}</a></div>`;
   {const qi=document.getElementById('q');qi.value=SQ;qi.oninput=()=>doSearch(qi.value);qi.onkeydown=e=>{if(e.key==='Escape'){qi.value='';doSearch('')}};doSearch(SQ)}
+  side.querySelectorAll('.n[data-ck]').forEach(c=>c.onclick=e=>{e.preventDefault();e.stopPropagation();const id=c.dataset.ck;S.done[id]=!S.done[id];save();const st2=side.scrollTop;renderSide();render();side.scrollTop=st2});
   side.querySelectorAll('a[data-id]').forEach(a=>a.onclick=()=>{go(a.dataset.id);side.classList.remove('open')});
   document.getElementById('menu').textContent='☰ '+U().topics;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));

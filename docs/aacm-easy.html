@@ -181,6 +181,19 @@ table.sym td:first-child{white-space:nowrap;font-weight:600;background:var(--cod
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn[disabled]{opacity:.35;cursor:default}
 .fin{text-align:center}.fin .big{font:700 44px Unbounded;color:var(--green)}
 @media(max-width:860px){.menu{display:inline-block}#side{position:fixed;left:-320px;top:67px;z-index:5;background:var(--bg);border-right:1px solid var(--line);transition:left .2s;width:290px}#side.open{left:0}.card{padding:18px}body{font-size:17px}.lang{margin-left:0}header .sp{margin-left:auto}}
+</style><style id="jy-navfix">
+#tabs{flex:none}#tabs button{white-space:nowrap;flex:none}
+#bar{overflow-x:auto;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar .fin,#bar .subj{flex:none}
+.pill{flex-wrap:nowrap!important;overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:none}.pill::-webkit-scrollbar{display:none}
+.pill button,.pill a{white-space:nowrap;flex:none}
+@media(max-width:560px){#bar{gap:6px}#tabs button{padding:6px 9px;font-size:12px}#bar .fin{padding:6px 9px;margin-right:0}}
+#side button,#side a,.side a{align-items:center!important}
+#side .t,.side .t{flex:1;min-width:0;overflow-wrap:anywhere}
+#side button .n{padding-top:0!important}
+#side .ck,.side .ck,.side a .ck{flex:none;margin-left:auto;width:20px!important;height:20px!important;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--line,var(--edge,#c9cbc2))!important;display:grid;place-items:center;font-size:11px;line-height:1;cursor:pointer;color:#fff!important;background:transparent}
+#side .ck.on,.side .ck.on,.side a .ck.on{background:var(--green,var(--ok,#557546))!important;border-color:var(--green,var(--ok,#557546))!important}
+#side .ck:hover,.side .ck:hover{border-color:var(--green,var(--ok,#557546))!important}
+#side a .n[data-ck]{cursor:pointer}#side a .n[data-ck]:hover{box-shadow:0 0 0 2px var(--ink)}
 </style></head><body>
 <header><a class="brand" href="index.html" aria-label="JulYera study hub"><span class="lgB"><span class="w">Jul<i>Y</i>era<u></u></span><span class="s"><s></s>study hub</span></span></a><span class="sp"></span><button class="menu" id="menu"></button>
 <span class="lang" data-langsw><button data-l="ru" aria-pressed="true">RU</button><button data-l="en" aria-pressed="false">EN</button></span></header>
@@ -477,8 +490,9 @@ let cur=TOPICS[0].id;
 const side=document.getElementById('side'),view=document.getElementById('view');
 function qkey(t,i){return t.id+':'+i}
 function renderSide(){
-  side.innerHTML=`<div class="ttl">${U().ttl}</div>`+T().map((t,i)=>`<a data-id="${t.id}" class="${t.id===cur?'on':''} ${S.done[t.id]?'done':''}"><span class="n">${S.done[t.id]?'✓':i+1}</span>${t.title}</a>`).join('')+
+  side.innerHTML=`<div class="ttl">${U().ttl}</div>`+T().map((t,i)=>`<a data-id="${t.id}" class="${t.id===cur?'on':''} ${S.done[t.id]?'done':''}"><span class="n" data-ck="${t.id}" title="Отметить">${S.done[t.id]?'✓':i+1}</span>${t.title}</a>`).join('')+
   `<div class="links"><a href="aacm.html">${U().full}</a><a href="index.html">${U().hub}</a></div>`;
+  side.querySelectorAll('.n[data-ck]').forEach(c=>c.onclick=e=>{e.preventDefault();e.stopPropagation();const id=c.dataset.ck;S.done[id]=!S.done[id];save();const st2=side.scrollTop;renderSide();render();side.scrollTop=st2});
   side.querySelectorAll('a[data-id]').forEach(a=>a.onclick=()=>{go(a.dataset.id);side.classList.remove('open')});
   document.getElementById('menu').textContent='☰ '+U().topics;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
